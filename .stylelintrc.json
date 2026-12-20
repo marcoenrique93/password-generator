@@ -1,0 +1,34 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "plugins": ["stylelint-declaration-strict-value"],
+  "rules": {
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "/color/",
+        "/background-color/",
+        "font-family",
+        "font-size",
+        "font-weight",
+        "line-height",
+        "/margin/",
+        "/padding/",
+        "gap",
+        "row-gap",
+        "column-gap",
+        "/border-radius/"
+      ],
+      {
+        "ignoreValues": [
+          "0",
+          "none",
+          "transparent",
+          "inherit",
+          "auto",
+          "currentColor"
+        ],
+        "disableFix": false,
+        "severity": "error"
+      }
+    ]
+  }
+}
