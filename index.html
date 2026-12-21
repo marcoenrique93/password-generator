@@ -6,9 +6,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="./src/css/global/global.css" />
+    <link rel="stylesheet" href="./src/css/pages/home/pass-gen.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
   <body>
-    <h1>Hello World</h1>
+    <main class="pass-gen" id="pass-gen">
+      <header class="header">
+        <h1 class="title">
+          Generate a <span class="highlight">random password</span>
+        </h1>
+        <p class="desc">Never use an insecure password again.</p>
+
+        <form class="form" data-form>
+          <div class="field">
+            <label for="length">Password Length</label>
+            <input
+              id="length"
+              type="number"
+              value="15"
+              class="input"
+              name="length"
+              data-length
+            />
+          </div>
+          <div class="field">
+            <label for="use-numbers">Use Numbers</label>
+            <input id="use-numbers" type="checkbox" name="use-numbers" />
+          </div>
+          <div class="field">
+            <label for="use-symbols">Use Symbols</label>
+            <input id="use-symbols" type="checkbox" name="use-symbols" />
+          </div>
+
+          <button class="btn">Generate passwords</button>
+        </form>
+      </header>
+
+      <ul class="passwords">
+        <li class="password" data-password-1></li>
+        <li class="password" data-password-2></li>
+      </ul>
+    </main>
+
+    <script src="./dist/scripts/pages/home/index.js" type="module"></script>
   </body>
 </html>

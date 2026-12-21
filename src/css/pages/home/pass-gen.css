@@ -1,0 +1,62 @@
+@scope (.pass-gen) {
+  :scope {
+    background-color: rgb(31 41 55);
+    width: 90%;
+    max-width: 550px;
+    padding: 7.1rem 3.25rem;
+    color: white;
+  }
+
+  .header {
+    border-bottom: solid 1px rgb(47 62 83);
+    padding-bottom: 2.18rem;
+  }
+
+  .highlight {
+    display: block;
+    color: rgb(16 185 129);
+    margin-top: -1.2rem;
+  }
+
+  .desc {
+    font-size: 1.25rem;
+    color: rgb(213 212 216);
+    margin-bottom: 3.1rem;
+  }
+
+  .input {
+    color: darkgray;
+  }
+
+  .btn {
+    background-color: rgb(16 185 129);
+    padding: 0.5em 1em;
+    border-radius: 6px;
+    transition: filter 300ms;
+
+    /* Positioning */
+    margin-top: 2rem;
+  }
+
+  .btn:hover {
+    filter: brightness(120%);
+  }
+
+  .passwords {
+    padding-top: 2.18rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .password {
+    background-color: rgb(39 53 73);
+    width: 211px;
+    height: 32px;
+    text-align: center;
+    border-radius: 6px;
+    color: rgb(85 249 145);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
