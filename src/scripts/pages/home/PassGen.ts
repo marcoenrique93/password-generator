@@ -1,20 +1,14 @@
 //COMPONENT
 export default function PassGen(root: HTMLElement) {
+  const { generatePasswords } = usePassGenOutput(
+    root.querySelector<HTMLElement>("[data-password-1]")!,
+    root.querySelector<HTMLElement>("[data-password-2]")!,
+  );
+
   usePassGenForm(
     root.querySelector<HTMLFormElement>("[data-form]")!,
     generatePasswords,
   );
-
-  const password1El = root.querySelector("[data-password-1]")!;
-  const password2El = root.querySelector("[data-password-2]")!;
-
-  function generatePasswords(config: Config) {
-    const password1 = generatePassword(config);
-    const password2 = generatePassword(config);
-
-    password1El.textContent = password1;
-    password2El.textContent = password2;
-  }
 }
 
 //TYPES
@@ -115,6 +109,26 @@ const symbols = [
 ] as const;
 
 //HOOKS
+function usePassGenOutput(password1El: HTMLElement, password2El: HTMLElement) {
+  password1El.addEventListener("click", copyToClipboard);
+  password2El.addEventListener("click", copyToClipboard);
+
+  function generatePasswords(config: Config) {
+    const password1 = generatePassword(config);
+    const password2 = generatePassword(config);
+
+    password1El.textContent = password1;
+    password2El.textContent = password2;
+  }
+
+  async function copyToClipboard(e: MouseEvent) {
+    if (!(e.target instanceof HTMLElement)) return;
+
+    await navigator.clipboard.writeText(e.target.textContent);
+  }
+
+  return { generatePasswords };
+}
 function usePassGenForm(
   formEl: HTMLFormElement,
   onSubmit: (config: Config) => void,
