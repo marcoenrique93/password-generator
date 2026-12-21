@@ -1,2 +1,11 @@
 @import url("./reset.css");
 @import url("./utilities.css");
+
+body {
+  background-color: rgb(28 28 28 / 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Karla, sans-serif;
+}

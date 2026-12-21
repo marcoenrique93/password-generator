@@ -1,3 +1,40 @@
+export default function PassGen(root: HTMLElement) {
+  PassGenForm(
+    root.querySelector<HTMLFormElement>("[data-form]")!,
+    generatePasswords,
+  );
+
+  const password1El = root.querySelector("[data-password-1]")!;
+  const password2El = root.querySelector("[data-password-2]")!;
+
+  function generatePasswords(config: Config) {
+    const password1 = generatePassword(config);
+    const password2 = generatePassword(config);
+
+    password1El.textContent = password1;
+    password2El.textContent = password2;
+  }
+}
+
+function PassGenForm(
+  formEl: HTMLFormElement,
+  onSubmit: (config: Config) => void,
+) {
+  formEl.addEventListener("submit", handleFormSubmit);
+
+  function handleFormSubmit(e: SubmitEvent) {
+    e.preventDefault();
+
+    if (!(e.target instanceof HTMLFormElement)) return;
+
+    const formData = new FormData(e.target);
+
+    const config: Config = buildConfig(formData);
+
+    onSubmit(config);
+  }
+}
+
 function buildConfig(formData: FormData): Config {
   return {
     length: Number(formData.get("length")),
@@ -5,6 +42,7 @@ function buildConfig(formData: FormData): Config {
     useSymbols: Boolean(formData.get("use-symbols")),
   };
 }
+
 function generatePassword(config: Config, rnd = Math.random) {
   const chars = buildCharPool(config);
 

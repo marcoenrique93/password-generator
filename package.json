@@ -10,12 +10,16 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
-    "vitest": "vitest --run"
+    "vitest": "vitest --run",
+    "playwright": "playwright test",
+    "test": "npm run vitest && npm run playwright"
   },
   "devDependencies": {
+    "@playwright/test": "^1.52.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
+    "http-server": "^14.1.1",
     "prettier": "^3.10.3",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",

@@ -7,6 +7,7 @@ import {
   numbers,
   symbols,
 } from "../../../../scripts/pages/home/PassGen";
+
 describe("getConfig", () => {
   it("should build a valid config", () => {
     const formData = new FormData();
